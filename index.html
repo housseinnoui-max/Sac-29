@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chik & Sac - حقائب نسائية</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  font-family:'Cairo',sans-serif
+}
+
+body{
+  background:#f6f0f2;
+  color:#333;
+}
+
+/* ====== HEADER ====== */
+header{
+  background:linear-gradient(90deg,#7a2c4a,#d36c9b);
+  padding:18px;
+  text-align:center;
+  color:#fff;
+  font-size:22px;
+  font-weight:bold;
+}
+
+/* ====== SLIDER ====== */
+.slider{
+  width:100%;
+  max-width:100%;
+  margin:auto;
+  position:relative;
+  height:360px;
+  overflow:hidden;
+  background:#000;
+}
+
+.slide{
+  position:absolute;
+  width:100%;
+  height:100%;
+  opacity:0;
+  transition:opacity 1s ease;
+}
+
+.slide.active{opacity:1}
+
+.slide img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  background:#000;
+}
+
+/* arrows */
+.arrow{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  background:rgba(0,0,0,0.5);
+  color:#fff;
+  border:none;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  cursor:pointer;
+  font-size:18px;
+  z-index:10;
+}
+
+.arrow.left{right:10px}
+.arrow.right{left:10px}
+
+/* dots */
+.dots{
+  position:absolute;
+  bottom:12px;
+  width:100%;
+  text-align:center;
+}
+
+.dot{
+  display:inline-block;
+  width:9px;
+  height:9px;
+  margin:4px;
+  background:#ccc;
+  border-radius:50%;
+  cursor:pointer;
+}
+
+.dot.active{background:#d36c9b}
+
+/* ====== PRODUCT CARD ====== */
+.card{
+  background:#fff;
+  margin:25px 15px;
+  padding:25px;
+  border-radius:18px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.1);
+  text-align:center;
+}
+
+.card h2{
+  font-size:24px;
+  margin-bottom:10px
+}
+
+.price{
+  font-size:28px;
+  color:#d36c9b;
+  margin:15px 0
+}
+
+.card p{
+  font-size:16px;
+  color:#666
+}
+</style>
+</head>
+
+<body>
+
+<header>Chik & Sac – حقائب نسائية</header>
+
+<!-- SLIDER -->
+<div class="slider">
+
+<button class="arrow left" onclick="prevSlide()">
+  <i class="fa fa-chevron-right"></i>
+</button>
+
+<button class="arrow right" onclick="nextSlide()">
+  <i class="fa fa-chevron-left"></i>
+</button>
+
+<div class="slide active"><img src="slide1.jpg"></div>
+<div class="slide"><img src="slide2.jpg"></div>
+<div class="slide"><img src="slide3.jpg"></div>
+<div class="slide"><img src="slide4.jpg"></div>
+<div class="slide"><img src="slide5.jpg"></div>
+<div class="slide"><img src="slide6.jpg"></div>
+<div class="slide"><img src="slide7.jpg"></div>
+
+<div class="dots"></div>
+</div>
+
+<!-- PRODUCT -->
+<div class="card">
+  <h2>حقيبة نسائية عصرية</h2>
+  <div class="price">4500 دج</div>
+  <p>تصميم أنيق – جودة عالية – مناسبة لكل المناسبات</p>
+</div>
+
+<script>
+let slides=document.querySelectorAll('.slide');
+let dotsContainer=document.querySelector('.dots');
+let index=0;
+
+slides.forEach((_,i)=>{
+  let d=document.createElement('span');
+  d.className='dot'+(i==0?' active':'');
+  d.onclick=()=>showSlide(i);
+  dotsContainer.appendChild(d);
+});
+
+let dots=document.querySelectorAll('.dot');
+
+function showSlide(i){
+  slides[index].classList.remove('active');
+  dots[index].classList.remove('active');
+  index=i;
+  slides[index].classList.add('active');
+  dots[index].classList.add('active');
+}
+
+function nextSlide(){
+  showSlide((index+1)%slides.length);
+}
+
+function prevSlide(){
+  showSlide((index-1+slides.length)%slides.length);
+}
+
+setInterval(nextSlide,4000);
+</script>
+
+</body>
+</html>
